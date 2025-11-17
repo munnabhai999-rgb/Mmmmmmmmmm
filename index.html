@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Munna Reward Center</title>
+
+    <!-- Monetag SDK -->
+    <script src='//libtl.com/sdk.js' data-zone='10199811' data-sdk='show_10199811'></script>
+
+    <style>
+        body {
+            background: #000;
+            color: #fff;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding-top: 80px;
+        }
+        h2 { font-size: 30px; }
+        p { font-size: 16px; color: #ccc; }
+
+        button {
+            padding: 15px 35px;
+            background: #28A745;
+            border: none;
+            color: #fff;
+            font-size: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>🎁 Earn Reward</h2>
+    <p>Ad watch karo aur reward lo.</p>
+
+    <button onclick="showAd()">Watch Ad</button>
+
+    <script>
+        function showAd() {
+            try {
+                Monetag.show_10199811();
+
+                // 5 seconds baad reward signal bhejna
+                setTimeout(() => {
+                    if (window.Telegram && Telegram.WebApp) {
+                        Telegram.WebApp.sendData("reward_ok");
+                    } else {
+                        console.log("Telegram WebApp not found.");
+                    }
+                }, 5000);
+
+            } catch (error) {
+                alert("Ad load nahi hua, error: " + error);
+            }
+        }
+    </script>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+</body>
+</html>
